@@ -1,177 +1,328 @@
-# AI Resume Analyzer (Lightweight Local Stack)
+# 📄 AI Resume Analyzer
 
-A production-structured but low-resource AI Resume Analyzer built with:
+> An AI-powered Resume Analyzer that compares resumes with job descriptions using semantic search, vector embeddings, and local LLMs to generate ATS-style insights and personalized feedback — all running completely offline.
 
-- Python
-- FastAPI (backend)
-- Streamlit (frontend)
-- pdfplumber + pypdf (resume PDF parsing)
-- Chroma (local vector database)
-- LangChain (orchestration)
-- Ollama (local embeddings + feedback generation)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
+![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-red)
+![LangChain](https://img.shields.io/badge/LangChain-AI-orange)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-VectorDB-purple)
+![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
-The project is optimized for local, low-end machines and runs entirely offline except for optional UI font loading.
+---
 
-## Why These Ollama Models
+# 🚀 Overview
 
-Given your available models, the most efficient split is:
+AI Resume Analyzer is a lightweight AI application that evaluates resumes against job descriptions using semantic similarity, vector search, and local language models.
 
-- Embeddings: `all-minilm:latest` (45 MB)
-- Feedback LLM: `phi:latest`
+Instead of relying only on keyword matching, the application understands contextual similarities between a candidate's resume and a target job description to provide intelligent ATS-style analysis.
 
-Rationale:
+Designed for low-resource systems, the project runs entirely offline using Ollama and requires no cloud AI services.
 
-- `all-minilm:latest` is the lightest option and ideal for fast semantic matching + vector indexing.
-- `phi:latest` is compact enough for local feedback generation without requiring heavy GPU usage.
-- Larger embedding models (`snowflake-arctic-embed`, `mxbai-embed-large`) can improve quality slightly but add significant RAM/latency overhead.
+---
 
-## Architecture
+# ✨ Features
 
-1. User uploads resume PDF + job description in Streamlit.
-2. Streamlit sends multipart request to FastAPI `/api/v1/analyze`.
-3. Backend extracts text from PDF using `pdfplumber` (fallback `pypdf`).
-4. Resume text is normalized and chunked.
-5. Chunks are embedded via Ollama `all-minilm:latest` and stored in Chroma.
-6. Job description and resume are semantically compared via cosine similarity.
-7. Skill overlap is calculated from lightweight keyword extraction.
-8. Top matching chunks are retrieved from Chroma.
-9. `phi:latest` generates targeted strengths/gaps/recommendations.
-10. UI renders scorecards, matched/missing skills, and actionable feedback.
+* 📄 PDF Resume Parsing
+* 🤖 AI-Powered Resume Analysis
+* 🎯 ATS Match Score
+* 🧠 Semantic Similarity Search
+* 📊 Skill Match & Gap Analysis
+* 💡 Personalized Improvement Suggestions
+* 📚 Local Vector Database with Chroma
+* 🔍 Resume Section Retrieval
+* ⚡ Lightweight & Offline AI
+* 🌐 REST API with FastAPI
+* 🖥️ Interactive Streamlit Dashboard
 
-## Project Layout
+---
+
+# 🏗️ Tech Stack
+
+### Backend
+
+* FastAPI
+* Python
+* Pydantic
+* pdfplumber
+* pypdf
+
+### AI & NLP
+
+* LangChain
+* Ollama
+* Phi
+* all-minilm Embeddings
+
+### Vector Database
+
+* ChromaDB
+
+### Frontend
+
+* Streamlit
+
+---
+
+# 🧠 System Workflow
+
+```text
+Resume PDF
+      │
+      ▼
+PDF Text Extraction
+      │
+      ▼
+Text Cleaning & Chunking
+      │
+      ▼
+Ollama Embeddings
+      │
+      ▼
+Chroma Vector Database
+      │
+      ▼
+Job Description Embedding
+      │
+      ▼
+Semantic Matching
+      │
+      ▼
+Skill Analysis
+      │
+      ▼
+AI Feedback Generation
+      │
+      ▼
+ATS Score + Recommendations
+```
+
+---
+
+# 📂 Project Structure
 
 ```text
 AI Resume Analyzer/
+│
 ├── backend/
-│   └── app/
-│       ├── api/routes/
-│       │   ├── analyze.py
-│       │   └── health.py
-│       ├── core/
-│       │   ├── config.py
-│       │   └── logging.py
-│       ├── schemas/
-│       │   └── analyze.py
-│       ├── services/
-│       │   ├── analyzer_service.py
-│       │   ├── dependencies.py
-│       │   ├── embedding_service.py
-│       │   ├── feedback_service.py
-│       │   ├── matching_service.py
-│       │   ├── resume_parser.py
-│       │   └── vector_store.py
-│       ├── utils/
-│       │   └── text.py
-│       └── main.py
+│   ├── api/
+│   ├── core/
+│   ├── schemas/
+│   ├── services/
+│   ├── utils/
+│   └── main.py
+│
+├── frontend/
+│   └── streamlit_app.py
+│
 ├── data/
 │   ├── uploads/
 │   └── vector_db/
-├── frontend/
-│   └── streamlit_app.py
+│
 ├── scripts/
-│   ├── run_backend.ps1
-│   └── run_frontend.ps1
 ├── tests/
-│   └── test_health.py
-├── .env.example
-├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Setup
+---
 
-1. Create and activate virtual environment:
+# ⚙️ Installation
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+## Clone Repository
+
+```bash
+git clone https://github.com/yourusername/AI-Resume-Analyzer.git
+
+cd AI-Resume-Analyzer
 ```
 
-2. Install dependencies:
+---
 
-```powershell
+## Create Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Windows
+
+```bash
+.venv\Scripts\activate
+```
+
+Linux / macOS
+
+```bash
+source .venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-3. Start Ollama and ensure these models are available:
+---
 
-```powershell
+## Install Ollama Models
+
+```bash
+ollama pull all-minilm
+
+ollama pull phi
+```
+
+Verify installation
+
+```bash
 ollama list
 ```
 
-Expected important models:
+---
 
-- `all-minilm:latest`
-- `phi:latest`
+## Run Backend
 
-4. Create `.env` from `.env.example` (optional, defaults already embedded).
-
-## Run
-
-Terminal 1 (FastAPI):
-
-```powershell
-.\scripts\run_backend.ps1
+```bash
+uvicorn backend.app.main:app --reload
 ```
 
-Terminal 2 (Streamlit):
+---
 
-```powershell
-.\scripts\run_frontend.ps1
+## Run Frontend
+
+```bash
+streamlit run frontend/streamlit_app.py
 ```
 
-Open Streamlit URL shown in terminal (usually `http://localhost:8501`).
+---
 
-## API Contract
+# 📡 API Endpoints
 
-### Health
+| Method | Endpoint        | Description    |
+| ------ | --------------- | -------------- |
+| GET    | /api/v1/health  | Health Check   |
+| POST   | /api/v1/analyze | Analyze Resume |
 
-- `GET /api/v1/health`
+---
 
-Response:
+# 📊 Analysis Output
+
+The analyzer generates:
+
+* ATS Match Score
+* Semantic Similarity Score
+* Skill Overlap Score
+* Matched Skills
+* Missing Skills
+* Resume Highlights
+* Personalized Recommendations
+* Overall Assessment
+
+Example Response
 
 ```json
-{"status": "ok"}
+{
+  "match_score": 86,
+  "semantic_score": 0.88,
+  "skill_overlap_score": 82,
+  "matched_skills": [
+    "Python",
+    "FastAPI",
+    "SQL"
+  ],
+  "missing_skills": [
+    "Docker",
+    "AWS"
+  ]
+}
 ```
 
-### Analyze Resume
+---
 
-- `POST /api/v1/analyze`
-- multipart form fields:
-  - `resume` (PDF file)
-  - `job_description` (string)
-  - `top_k` (int, optional)
+# 📸 Screenshots
 
-Response fields include:
+Add screenshots inside a **screenshots/** folder.
 
-- `match_score`
-- `semantic_score`
-- `skill_overlap_score`
-- `matched_skills`
-- `missing_skills`
-- `top_matching_sections`
-- `feedback` (strengths, gaps, recommendations, overall_assessment)
+Example
 
-## Performance Notes (Low-Resource)
-
-- Uses lightweight embedding model by default.
-- Limits chunking via `MAX_CHUNKS` to cap memory and inference time.
-- Stores vectors locally in `data/vector_db` (no external DB needed).
-- Deletes uploaded PDF after extraction.
-- Keeps business logic modular so you can swap to heavier models later.
-
-## Quick Test
-
-Run basic API test:
-
-```powershell
-pytest -q
+```text
+screenshots/
+├── home.png
+├── analysis.png
+├── report.png
 ```
 
-## Future Upgrades (Optional)
+Display them
 
-- Add JWT auth for multi-user use.
-- Add resume ranking across multiple uploaded candidates.
-- Add batch import and background task queue.
-- Add richer skill ontology per role domain.
+```md
+![Dashboard](screenshots/home.png)
+
+![Analysis](screenshots/analysis.png)
+```
+
+---
+
+# 🎯 Use Cases
+
+* Job Seekers
+* Students
+* Recruiters
+* HR Teams
+* Career Coaches
+* Resume Optimization
+* ATS Resume Evaluation
+
+---
+
+# ⚡ Performance Optimizations
+
+* Lightweight embedding model
+* Offline inference with Ollama
+* Local Chroma Vector Database
+* Configurable chunk limits
+* Automatic PDF cleanup
+* Low memory footprint
+* Modular architecture
+
+---
+
+# 🔮 Future Improvements
+
+* Multi Resume Ranking
+* JWT Authentication
+* Batch Resume Processing
+* Recruiter Dashboard
+* Export PDF Reports
+* Docker Support
+* Kubernetes Deployment
+* Multi-LLM Support
+* Interview Question Generation
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push your branch
+5. Open a Pull Request
+
+---
+---
+
+# 👨‍💻 Author
+
+**Muhammad Abdullah Khan**
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a **Star ⭐** on GitHub.
