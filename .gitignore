@@ -1,4 +1,4 @@
-__pycache__/
+**pycache**/
 *.pyc
 *.pyo
 *.pyd
@@ -9,16 +9,24 @@ __pycache__/
 venv/
 .pytest_cache/
 .mypy_cache/
+
+# SQLite / local databases
+
+*.db
+*.sqlite
 *.sqlite3
 
 # Local runtime data
+
 /data/uploads/*
 !/data/uploads/.gitkeep
 /data/vector_db/*
 !/data/vector_db/.gitkeep
 
 # Streamlit/FastAPI
+
 .streamlit/
 
 # IDE
+
 .vscode/
